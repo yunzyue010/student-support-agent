@@ -1,0 +1,35 @@
+# ===== Python 后端 =====
+qy-student-agent-python/.env
+qy-student-agent-python/.env.local
+qy-student-agent-python/__pycache__/
+qy-student-agent-python/**/__pycache__/
+qy-student-agent-python/*.pyc
+qy-student-agent-python/**/*.pyc
+qy-student-agent-python/venv/
+qy-student-agent-python/.venv/
+qy-student-agent-python/dist/
+qy-student-agent-python/build/
+qy-student-agent-python/*.egg-info/
+qy-student-agent-python/.pytest_cache/
+qy-student-agent-python/.coverage
+qy-student-agent-python/logs/
+# 临时开发笔记
+qy-student-agent-python/COMPLETION_NOTES.md
+qy-student-agent-python/FINAL_SUMMARY.md
+qy-student-agent-python/SUMMARY.md
+
+# ===== 前端 =====
+qy-student-agent-front/node_modules/
+qy-student-agent-front/dist/
+qy-student-agent-front/frontend/node_modules/
+qy-student-agent-front/frontend/dist/
+qy-student-agent-front/.env
+qy-student-agent-front/.env.local
+# 本地数据库文件
+qy-student-agent-front/data/*.db
+
+# ===== 通用 =====
+.DS_Store
+*.log
+.idea/
+.vscode/

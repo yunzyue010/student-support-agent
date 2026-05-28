@@ -1,0 +1,42 @@
+# 环境变量（含敏感信息，禁止提交）
+.env
+.env.local
+.env.*.local
+
+# Python 字节码
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# 虚拟环境
+venv/
+.venv/
+env/
+ENV/
+
+# 分发/打包
+dist/
+build/
+*.egg-info/
+*.egg
+
+# 测试 & 覆盖率
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 日志
+*.log
+logs/
+
+# 临时开发笔记（上传前清理）
+COMPLETION_NOTES.md
+FINAL_SUMMARY.md
+SUMMARY.md
