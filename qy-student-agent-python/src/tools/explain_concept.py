@@ -2,15 +2,15 @@
 概念讲解工具
 对应 TypeScript 版本的 tools.ts 中的 explain_concept
 """
-from langchain.tools import BaseTool
+from langchain_core.tools import BaseTool
 from langchain_openai import ChatOpenAI
 from src.config import settings
 from typing import Optional
 
 
 class ExplainConceptTool(BaseTool):
-    name = "explain_concept"
-    description = "讲解一个概念,适合学生水平"
+    name: str = "explain_concept"
+    description: str = "讲解一个概念,适合学生水平"
     
     def _run(self, concept: str, level: str = "high", include_analogy: bool = True, include_examples: bool = True) -> str:
         """讲解概念"""

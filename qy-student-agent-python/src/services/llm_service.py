@@ -5,7 +5,7 @@ LLM 服务封装
 """
 from typing import Dict, Any, Optional, List
 from langchain_openai import ChatOpenAI
-from langchain.schema import HumanMessage, SystemMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 from src.config import settings
 import logging
 

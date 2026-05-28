@@ -1,6 +1,13 @@
 -- MySQL 数据库初始化脚本
 -- 执行: mysql -u root -p qy_student_agent < 001_initial_schema.sql
 
+-- 设置字符集
+SET NAMES utf8mb4;
+SET character_set_client = utf8mb4;
+SET character_set_connection = utf8mb4;
+SET character_set_results = utf8mb4;
+ALTER DATABASE qy_student_agent CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
 -- 学生知识图谱表
 CREATE TABLE IF NOT EXISTS students (
   student_id VARCHAR(100) PRIMARY KEY,
@@ -16,7 +23,7 @@ CREATE TABLE IF NOT EXISTS students (
   last_active_date DATETIME,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- 概念掌握度表
 CREATE TABLE IF NOT EXISTS concepts (
@@ -36,7 +43,7 @@ CREATE TABLE IF NOT EXISTS concepts (
   FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE,
   UNIQUE KEY uk_student_concept (student_id, concept_name),
   INDEX idx_student (student_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- 学习历史表
 CREATE TABLE IF NOT EXISTS learning_history (
@@ -57,7 +64,7 @@ CREATE TABLE IF NOT EXISTS learning_history (
   session_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE,
   INDEX idx_student_date (student_id, session_date)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- 教学会话表
 CREATE TABLE IF NOT EXISTS teaching_sessions (
@@ -72,7 +79,7 @@ CREATE TABLE IF NOT EXISTS teaching_sessions (
   last_activity_at DATETIME,
   completed_at DATETIME,
   FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- 学习流程表
 CREATE TABLE IF NOT EXISTS learning_flows (
@@ -98,4 +105,20 @@ CREATE TABLE IF NOT EXISTS learning_flows (
   completed_at DATETIME,
   FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE,
   INDEX idx_student_phase (student_id, current_phase)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- AI 内容缓存表
+CREATE TABLE IF NOT EXISTS content_cache (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  cache_key VARCHAR(500) NOT NULL,
+  content_type VARCHAR(50) NOT NULL COMMENT 'explain, practice, flashcard, mindmap, recommend',
+  topic VARCHAR(200) NOT NULL,
+  params TEXT DEFAULT '{}',
+  content TEXT NOT NULL,
+  hit_count INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_cache_key (cache_key),
+  INDEX idx_cache_key (cache_key),
+  INDEX idx_cache_type (content_type)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
